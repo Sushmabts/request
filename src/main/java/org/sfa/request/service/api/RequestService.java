@@ -23,13 +23,11 @@ public interface RequestService {
     SaayamResponse<Request> createRequest(String requesterId, RequestDTO requestDTO, Locale locale);
     SaayamResponse<Request> getRequestById(String requesterId, String requestId, Locale locale);
     SaayamResponse<PagedResponse<RequestSummaryDTO>> getRequests(String requesterId, Pageable pageable, Locale locale);
-<<<<<<< HEAD
-=======
+
 
     SaayamResponse<PagedResponse<RequestSummaryDTO>> getRequestsByVolunteerId(
         String volunteerId, Pageable pageable, Locale locale);
 
->>>>>>> 807cbba (Add endpoint to get requests assigned to a volunteer (#20))
     SaayamResponse<Request> updateRequest(String requesterId, String requestId, RequestDTO requestDTO, Locale locale);
     SaayamResponse<Void> deleteRequest(String requesterId, String requestId, Locale locale);
     SaayamResponse<Request> cancelRequest(String requesterId, String requestId, Locale locale);
