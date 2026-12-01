@@ -14,6 +14,7 @@ import org.sfa.request.model.entity.Request;
 import org.sfa.request.dto.RequestDTO;
 import org.sfa.request.dto.RequestSummaryDTO;
 import org.sfa.request.dto.VolunteerAssignmentDTO;
+import org.sfa.request.dto.VolunteerRequestsDTO;
 import org.sfa.request.service.api.RequestService;
 import org.sfa.request.service.api.VolunteerAssignmentService;
 import org.sfa.request.response.SaayamResponse;
@@ -189,15 +190,15 @@ public class RequestController {
             summary = "Get requests assigned to a volunteer",
             description = "Retrieves paginated requests assigned to a volunteer."
     )
-    @GetMapping("/volunteers/{volunteerId}/requests")
+        @PostMapping("/volunteers/requests")
     public ResponseEntity<SaayamResponse<PagedResponse<RequestSummaryDTO>>> getRequestsByVolunteerId(
-            @PathVariable @NotNull String volunteerId,
+                @RequestBody @Valid VolunteerRequestsDTO body,,
             Pageable pageable,
             HttpServletRequest request
     ) {
         Locale locale = localeResolver.resolveLocale(request);
         SaayamResponse<PagedResponse<RequestSummaryDTO>> response =
-                requestService.getRequestsByVolunteerId(volunteerId, pageable, locale);
+                        requestService.getRequestsByVolunteerId(body.getVolunteerId(), pageable, locale);
         return ResponseEntity.ok(response);
     }
 
