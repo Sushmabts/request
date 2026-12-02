@@ -192,7 +192,7 @@ public class RequestController {
     )
         @PostMapping("/volunteers/requests")
     public ResponseEntity<SaayamResponse<PagedResponse<RequestSummaryDTO>>> getRequestsByVolunteerId(
-                @RequestBody @Valid VolunteerRequestsDTO body,,
+                @RequestBody @Valid VolunteerRequestsDTO body,
             Pageable pageable,
             HttpServletRequest request
     ) {
